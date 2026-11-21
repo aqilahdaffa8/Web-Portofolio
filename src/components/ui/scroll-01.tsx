@@ -27,8 +27,110 @@ export function PhoneFrame({ src, alt, priority, sizes = "(min-width: 768px) 20r
         fill
         priority={priority}
         sizes={sizes}
-        className="object-cover object-top"
+        className="object-cover object-top pointer-events-none select-none"
+        draggable={false}
       />
+    </div>
+  );
+}
+
+/** Kontainer yang bisa digeser dengan klik dan tahan mouse (drag-to-scroll) di desktop/laptop */
+export function DraggableScroll({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const isDownRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollLeftRef = useRef(0);
+  const lastXRef = useRef(0);
+  const lastTimeRef = useRef(0);
+  const velocityRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const stopMomentum = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  const startMomentum = () => {
+    const el = ref.current;
+    if (!el) return;
+    let v = velocityRef.current;
+    const step = () => {
+      v *= 0.93;
+      if (Math.abs(v) > 0.4) {
+        el.scrollLeft -= v;
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        rafRef.current = null;
+      }
+    };
+    rafRef.current = requestAnimationFrame(step);
+  };
+
+  const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+
+    stopMomentum();
+    isDownRef.current = true;
+    startXRef.current = e.pageX;
+    scrollLeftRef.current = el.scrollLeft;
+    lastXRef.current = e.pageX;
+    lastTimeRef.current = performance.now();
+    velocityRef.current = 0;
+
+    const onMouseMove = (ev: MouseEvent) => {
+      if (!isDownRef.current || !ref.current) return;
+      ev.preventDefault();
+
+      const dx = ev.pageX - startXRef.current;
+      if (Math.abs(dx) > 3) {
+        setIsDragging(true);
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTimeRef.current);
+      velocityRef.current = ((ev.pageX - lastXRef.current) / dt) * 16;
+      lastXRef.current = ev.pageX;
+      lastTimeRef.current = now;
+
+      ref.current.scrollLeft = scrollLeftRef.current - dx;
+    };
+
+    const onMouseUp = () => {
+      if (!isDownRef.current) return;
+      isDownRef.current = false;
+      setIsDragging(false);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+      startMomentum();
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseDown={onMouseDown}
+      className={`select-none cursor-grab active:cursor-grabbing ${
+        isDragging ? "!cursor-grabbing" : ""
+      } ${className}`}
+      style={{
+        scrollbarWidth: "none",
+        msOverflowStyle: "none",
+      }}
+    >
+      {children}
     </div>
   );
 }

@@ -156,7 +156,10 @@ export const PROJECTS: Project[] = [
       "Tailwind CSS",
       "Google AI"
     ],
-    images: ["/images/projects/stickman1.png"],
+    images: [
+      "/images/projects/stickman1.png",
+      "/images/projects/stickman2.png"
+    ],
     repoUrl: "http://github.com/aqilahdaffa8/Game-Stickman",
     demoUrl: "https://game-stickman.vercel.app/"
   },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PhoneFrame } from "@/components/ui/scroll-01";
+import { PhoneFrame, DraggableScroll } from "@/components/ui/scroll-01";
 import { PROJECTS } from "@/data";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -55,13 +55,13 @@ export default async function ProjectPage({ params }: Params) {
 
         <div className="mt-20">
           {p.category === "mobile" ? (
-            <div className="-mx-6 flex gap-6 overflow-x-auto px-6 pb-6 sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0">
+            <DraggableScroll className="-mx-6 flex gap-6 overflow-x-auto px-6 pb-6 no-scrollbar sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0">
               {p.images.map((src, i) => (
                 <div key={src} className="relative aspect-[9/19.5] w-56 shrink-0 sm:w-64">
                   <PhoneFrame src={src} alt={`${p.title} ${i + 1}`} />
                 </div>
               ))}
-            </div>
+            </DraggableScroll>
           ) : (
             <div className="grid gap-6 md:grid-cols-2">
               {p.images.map((src, i) => (

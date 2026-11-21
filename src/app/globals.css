@@ -53,6 +53,14 @@ body {
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .marquee-reverse { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
