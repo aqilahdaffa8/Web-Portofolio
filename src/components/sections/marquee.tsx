@@ -33,8 +33,8 @@ export function Marquee() {
       className="marquee space-y-3 overflow-hidden border-y border-white/10 py-8"
       aria-label={`Tech stack: ${[...SKILLS.programming, ...SKILLS.framework].join(", ")}`}
     >
-      <Row items={SKILLS.programming} seconds={23} />
-      <Row items={SKILLS.framework} seconds={23} reverse />
+      <Row items={SKILLS.programming} seconds={45} />
+      <Row items={SKILLS.framework} seconds={45} reverse />
     </div>
   );
 }
