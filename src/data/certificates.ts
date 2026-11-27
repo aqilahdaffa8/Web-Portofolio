@@ -3,6 +3,7 @@ import type { Certificate } from "@/types";
 export const CERTIFICATES: Certificate[] = [
   {
     id: 10,
+    featured: true,
     number: "01",
     title: "Coding Camp 2026 powered by DBS Foundation — Full-Stack Web Developer",
     issuer: "Dicoding x DBS Foundation",
@@ -24,6 +25,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: 9,
+    featured: true,
     number: "02",
     title: "Belajar Back-End Pemula dengan JavaScript",
     issuer: "Dicoding x AWS",
@@ -45,6 +47,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: 8,
+    featured: true,
     number: "03",
     title: "Belajar Membuat Front-End Web untuk Pemula",
     issuer: "Dicoding Indonesia",
@@ -66,6 +69,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: 1,
+    featured: true,
     number: "04",
     title: "Belajar Dasar Cloud dan Gen AI di AWS",
     issuer: "Dicoding x AWS",
@@ -87,6 +91,7 @@ export const CERTIFICATES: Certificate[] = [
   },
   {
     id: 5,
+    featured: true,
     number: "05",
     title: "Belajar Dasar Pemrograman Web",
     issuer: "Dicoding x Google Developers",

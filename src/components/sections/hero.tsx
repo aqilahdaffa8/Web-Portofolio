@@ -5,8 +5,11 @@ import { ProximityPhoto } from "@/components/ui/proximity-photo";
 import { ContactLink } from "@/components/contact-link";
 import gsap from "gsap";
 import { PROFILE } from "@/data";
+import { onPageReady } from "@/lib/page-ready";
 
 const GREETING = ["Hi,", "I'm"];
+/** Jeda setelah tirai mulai naik, sebelum animasi hero dimulai (detik). */
+const START_DELAY_S = 0.45;
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -15,13 +18,22 @@ export function Hero() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // HP: tanpa animasi masuk, supaya ringan dan konten langsung terlihat
     if (reduce || !window.matchMedia("(min-width: 768px)").matches) return;
+    let cancelOnReady = () => {};
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      // paused: posisi awal langsung diterapkan, animasi menunggu loader selesai
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
       tl.from("[data-word]", { yPercent: 110, duration: 1.1, stagger: 0.09 })
         .from("[data-fade]", { y: 18, opacity: 0, duration: 0.8, stagger: 0.08 }, "-=0.7")
         .from("[data-photo]", { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "power3.inOut" }, 0.1);
+      // mulai saat tirai loader sudah separuh terbuka
+      cancelOnReady = onPageReady(() => {
+        gsap.delayedCall(START_DELAY_S, () => tl.play());
+      });
     }, root);
-    return () => ctx.revert();
+    return () => {
+      cancelOnReady();
+      ctx.revert();
+    };
   }, []);
 
   return (

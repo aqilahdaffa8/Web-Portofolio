@@ -33,6 +33,8 @@ export interface Project {
 }
 export interface Certificate {
   id: number;
+  /** tampil di marquee halaman utama */
+  featured?: boolean;
   number: string;
   title: string;
   issuer: string;

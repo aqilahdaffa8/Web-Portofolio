@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { CurvedMenu } from "@/components/ui/curved-menu";
+import { PageLoader } from "@/components/page-loader";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { PROFILE } from "@/data";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <SmoothScroll>
+          <PageLoader />
           <ScrollProgress />
           <CurvedMenu />
           {children}

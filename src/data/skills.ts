@@ -7,9 +7,8 @@ export const SKILLS: Skills = {
 
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "PHP"] },
-  { label: "Mobile", items: ["Flutter", "Dart", "Kotlin"] },
-  { label: "Web & backend", items: ["Laravel", "Blade", "Next.js", "React", "Tailwind CSS"] },
-  { label: "Data", items: ["Firebase", "Supabase", "SQLite", "Hive"] },
-  { label: "Tools", items: ["Git & GitHub", "REST API"] },
+  { label: "Languages", items: ["Dart", "Kotlin", "TypeScript", "JavaScript", "PHP"] },
+  { label: "Frameworks", items: ["Flutter", "React", "Next.js", "Laravel", "Blade", "Tailwind CSS"] },
 ];
+
+export const TOOLS: string[] = ["Git & GitHub", "Firebase", "Supabase", "SQLite", "Hive", "REST API"];
