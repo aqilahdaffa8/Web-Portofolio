@@ -163,4 +163,30 @@ export const PROJECTS: Project[] = [
     repoUrl: "http://github.com/aqilahdaffa8/Game-Stickman",
     demoUrl: "https://game-stickman.vercel.app/"
   },
+  {
+    id: "warzone-strike",
+    number: "07",
+    title: "Warzone Strike",
+    subtitle: "Game FPS 3D wave-survival berbasis browser & desktop dengan Global Leaderboard.",
+    role: "Fullstack & Game Developer",
+    category: "game",
+    description:
+      "Game First-Person Shooter (FPS) 3D bertema military wave-survival yang dibangun menggunakan TypeScript dan Three.js tanpa physics engine eksternal. Dilengkapi sistem 2D OBB collision, audio prosedural Web Audio API, autentikasi akun & profil pemain, serta Global Leaderboard real-time berbasis Supabase.",
+    highlights: [
+      "Infinite Wave Survival & pertarungan Boss setiap kelipatan wave ke-5",
+      "Arsenal taktis (Sniper 10x scope, AKM, M4, RPG-7, Frag Grenade) & Supply Drop",
+      "Custom 2D OBB Collision & Procedural Audio Synthesizer (Web Audio API)",
+      "Register, Login, Profile Management, & Global Leaderboard via Supabase",
+      "Offline-first score queue & packaging aplikasi desktop via Electron (.exe / .AppImage)"
+    ],
+    tech: ["TypeScript", "Three.js", "Vite", "Supabase", "Web Audio API", "Electron"],
+    images: [
+      "/images/projects/warzone-strike1.png",
+      "/images/projects/warzone-strike2.png",
+      "/images/projects/warzone-strike3.png",
+      "/images/projects/warzone-strike4.png"
+    ],
+    repoUrl: "https://github.com/aqilahdaffa8/warzone-strike-app",
+    demoUrl: "https://warzone-strike.vercel.app"
+  }
 ];
