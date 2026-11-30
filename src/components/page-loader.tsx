@@ -6,7 +6,7 @@ import { useLenis } from "lenis/react";
 import UniqueLoading from "@/components/ui/morph-loading";
 import { markPageReady } from "@/lib/page-ready";
 
-const DURATION_MS = 800;
+const DURATION_MS = 1400;
 
 export function PageLoader() {
   const [visible, setVisible] = useState(true);
