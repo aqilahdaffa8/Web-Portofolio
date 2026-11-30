@@ -63,13 +63,27 @@ export default async function ProjectPage({ params }: Params) {
               ))}
             </DraggableScroll>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2">
+            <DraggableScroll className="-mx-6 flex gap-6 overflow-x-auto px-6 pb-6 no-scrollbar sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0">
               {p.images.map((src, i) => (
-                <div key={src} className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-white/10">
-                  <Image src={src} alt={`${p.title} ${i + 1}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <div
+                  key={src}
+                  className={`relative aspect-[16/9] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-ink-raised ${
+                    p.images.length === 1
+                      ? "w-full max-w-5xl"
+                      : "w-[85vw] max-w-[720px] sm:w-[580px] lg:w-[680px]"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${p.title} ${i + 1}`}
+                    fill
+                    sizes="(min-width: 1024px) 720px, (min-width: 640px) 580px, 85vw"
+                    className="object-cover pointer-events-none select-none"
+                    draggable={false}
+                  />
                 </div>
               ))}
-            </div>
+            </DraggableScroll>
           )}
         </div>
       </div>
